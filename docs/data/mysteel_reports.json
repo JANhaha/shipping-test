@@ -1,9 +1,209 @@
 {
-  "checked_at": "2026-12-02T09:36:12+00:00",
-  "attempted_at": "2026-12-02T09:36:12+00:00",
+  "checked_at": "2026-12-02T09:46:19+00:00",
+  "attempted_at": "2026-12-02T09:46:19+00:00",
   "source_status": "ok",
-  "source_latest_published_at": "2026-12-01T17:36+08:00",
+  "source_latest_published_at": "2026-12-02T17:44+08:00",
   "reports": [
+    {
+      "title": "12月2日国际干散货航运市场日报",
+      "url": "https://haiyun.mysteel.com/a/26120217/70ABA7A5CBCD1D14.html",
+      "published_at": "2026-12-02T17:44+08:00",
+      "facts": [
+        {
+          "code": "C5",
+          "label": "西澳黑德兰 → 青岛",
+          "value": 15.25,
+          "change": null,
+          "unit": "美元/吨",
+          "kind": "成交价"
+        },
+        {
+          "code": "C3",
+          "label": "巴西图巴朗 → 青岛",
+          "value": 34.8,
+          "change": -0.2,
+          "unit": "美元/吨",
+          "kind": "航线运价"
+        }
+      ],
+      "summary": [],
+      "groups": {
+        "capesize": [
+          {
+            "code": "MC5",
+            "label": "澳洲黑德兰 → 中国青岛",
+            "value": 15.05,
+            "change": 0.64,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MC3",
+            "label": "巴西图巴朗 → 中国青岛",
+            "value": 34.8,
+            "change": -0.2,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MC17",
+            "label": "南非萨尔达尼亚 → 中国青岛",
+            "value": 26.31,
+            "change": -0.15,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MC18",
+            "label": "秘鲁卡亚俄 → 中国唐山",
+            "value": 33.41,
+            "change": -0.19,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MC19",
+            "label": "智利瓦斯科 → 中国北仑",
+            "value": 33.76,
+            "change": -0.19,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MC4",
+            "label": "几内亚卡姆萨尔 → 中国青岛",
+            "value": 34.97,
+            "change": -0.06,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MC6",
+            "label": "澳洲纽卡斯尔 → 中国青岛",
+            "value": 21.82,
+            "change": 0.42,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          }
+        ],
+        "panamax": [
+          {
+            "code": "MP11",
+            "label": "南非萨尔达尼亚 → 中国青岛",
+            "value": 27.1,
+            "change": 0.1,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MP9",
+            "label": "印度巴拉迪布 → 中国唐山",
+            "value": 14.3,
+            "change": 0.1,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MP12",
+            "label": "马来西亚关丹 → 中国镇江",
+            "value": 15.5,
+            "change": 1.2,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MP13",
+            "label": "澳洲纽卡斯尔 → 中国青岛",
+            "value": 23.5,
+            "change": 0.47,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          }
+        ],
+        "supramax": [
+          {
+            "code": null,
+            "label": "中国南方 → 印尼 → 中国南方",
+            "value": 14860.0,
+            "change": 102.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          },
+          {
+            "code": null,
+            "label": "新加坡 → 印尼 → 中国",
+            "value": 16863.0,
+            "change": 102.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          },
+          {
+            "code": null,
+            "label": "印度东海岸 → 中国北方",
+            "value": 12288.0,
+            "change": null,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          }
+        ]
+      },
+      "fixtures": [
+        {
+          "label": "巴西图巴朗 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 34.8,
+          "unit": "美元"
+        },
+        {
+          "label": "南非萨尔达尼亚 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 26.31,
+          "unit": "美元"
+        },
+        {
+          "label": "澳洲黑德兰 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 15.25,
+          "unit": "美元"
+        }
+      ],
+      "sales": [
+        {
+          "name": "AH UNION",
+          "vessel": "巴拿马型散货船",
+          "dwt": 76602,
+          "year": 2003,
+          "builder": "日本今治",
+          "value": 1100.0,
+          "unit": "万美元"
+        },
+        {
+          "name": "CORONA JOYFUL",
+          "vessel": "卡姆萨尔型散货船",
+          "dwt": 88233,
+          "year": 2003,
+          "builder": "日本今治",
+          "value": 1180.0,
+          "unit": "万美元"
+        }
+      ],
+      "market_signals": {
+        "capesize": [
+          "船型走势 · 走势分化"
+        ],
+        "panamax": [
+          "船型走势 · 市场偏强",
+          "船型走势 · 可用船舶偏紧"
+        ],
+        "market": [
+          "日报展望 · 预期运价偏强"
+        ]
+      },
+      "grouped_complete": false
+    },
     {
       "title": "12月1日国际干散货航运市场日报",
       "url": "https://haiyun.mysteel.com/a/26120117/7D9F9871A7C9FC77.html",
@@ -741,149 +941,6 @@
         ]
       },
       "grouped_complete": true
-    },
-    {
-      "title": "11月25日国际干散货航运市场日报",
-      "url": "https://haiyun.mysteel.com/a/26112517/FC4D7ED171344B37.html",
-      "published_at": "2026-11-25T17:32+08:00",
-      "facts": [
-        {
-          "code": "C5",
-          "label": "西澳黑德兰 → 青岛",
-          "value": 16.03,
-          "change": null,
-          "unit": "美元/吨",
-          "kind": "成交价"
-        },
-        {
-          "code": "C3",
-          "label": "巴西图巴朗 → 青岛",
-          "value": 35.15,
-          "change": null,
-          "unit": "美元/吨",
-          "kind": "航线运价"
-        }
-      ],
-      "summary": [
-        "西澳航线：需求较活跃",
-        "巴拿马型船：运价偏弱"
-      ],
-      "groups": {
-        "panamax": [
-          {
-            "code": "MP11",
-            "label": "南非萨尔达尼亚 → 中国青岛",
-            "value": 25.2,
-            "change": -0.4,
-            "unit": "美元/吨",
-            "kind": "程租运价指数"
-          },
-          {
-            "code": "MP9",
-            "label": "印度巴拉迪布 → 中国唐山",
-            "value": 14.3,
-            "change": -0.1,
-            "unit": "美元/吨",
-            "kind": "程租运价指数"
-          },
-          {
-            "code": "MP12",
-            "label": "马来西亚关丹 → 中国镇江",
-            "value": 13.8,
-            "change": -0.2,
-            "unit": "美元/吨",
-            "kind": "程租运价指数"
-          },
-          {
-            "code": "MP13",
-            "label": "澳洲纽卡斯尔 → 中国青岛",
-            "value": 22.2,
-            "change": 0.1,
-            "unit": "美元/吨",
-            "kind": "程租运价指数"
-          }
-        ],
-        "supramax": [
-          {
-            "code": null,
-            "label": "中国南方 → 印尼 → 中国南方",
-            "value": 14472.0,
-            "change": 120.0,
-            "unit": "美元/天",
-            "kind": "期租运价指数"
-          },
-          {
-            "code": null,
-            "label": "新加坡 → 印尼 → 中国",
-            "value": 16210.0,
-            "change": 15.0,
-            "unit": "美元/天",
-            "kind": "期租运价指数"
-          },
-          {
-            "code": null,
-            "label": "印度东海岸 → 中国北方",
-            "value": 12388.0,
-            "change": -29.0,
-            "unit": "美元/天",
-            "kind": "期租运价指数"
-          }
-        ]
-      },
-      "fixtures": [
-        {
-          "label": "巴西图巴朗 → 中国青岛",
-          "vessel": "海岬型",
-          "contract": "程租",
-          "value": 35.15,
-          "unit": "美元"
-        },
-        {
-          "label": "南非萨尔达尼亚 → 中国青岛",
-          "vessel": "海岬型",
-          "contract": "程租",
-          "value": 26.57,
-          "unit": "美元"
-        },
-        {
-          "label": "澳洲黑德兰 → 中国青岛",
-          "vessel": "海岬型",
-          "contract": "程租",
-          "value": 16.25,
-          "unit": "美元"
-        }
-      ],
-      "sales": [
-        {
-          "name": "DUYEN HAI 1",
-          "vessel": "灵便型散货船",
-          "dwt": 28456,
-          "year": 2001,
-          "builder": "日本KANDA",
-          "value": 550.0,
-          "unit": "万美元"
-        },
-        {
-          "name": "UBCSANTOS",
-          "vessel": "灵便型散货船",
-          "dwt": 31568,
-          "year": 2008,
-          "builder": "日本SAIKI",
-          "value": 1150.0,
-          "unit": "万美元"
-        }
-      ],
-      "market_signals": {
-        "capesize": [
-          "船型走势 · 市场偏强",
-          "巴西航线 · 市场偏强"
-        ],
-        "market": [
-          "整体干散货 · 交投较活跃",
-          "日报展望 · 预期运价略有上行"
-        ]
-      },
-      "grouped_complete": false
     }
   ]
 }
