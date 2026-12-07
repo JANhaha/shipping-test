@@ -1,13 +1,91 @@
 {
-  "checked_at": "2026-12-07T09:41:11+00:00",
-  "attempted_at": "2026-12-07T09:41:11+00:00",
+  "checked_at": "2026-12-07T09:51:13+00:00",
+  "attempted_at": "2026-12-07T09:51:13+00:00",
   "source_status": "ok",
   "source_latest_published_at": "2026-12-07T17:34+08:00",
   "reports": [
     {
       "title": "12月7日国际干散货航运市场日报",
       "url": "https://haiyun.mysteel.com/a/26120717/225E36B7D1F0C1F8.html",
-      "published_at": "2026-12-07T17:34+08:00"
+      "published_at": "2026-12-07T17:34+08:00",
+      "facts": [
+        {
+          "code": "C5",
+          "label": "西澳黑德兰 → 青岛",
+          "value": 15.5,
+          "change": -0.44,
+          "unit": "美元/吨",
+          "kind": "航线运价"
+        },
+        {
+          "code": "C3",
+          "label": "巴西图巴朗 → 青岛",
+          "value": 35.05,
+          "change": -0.06,
+          "unit": "美元/吨",
+          "kind": "航线运价"
+        }
+      ],
+      "summary": [],
+      "groups": {
+        "supramax": [
+          {
+            "code": null,
+            "label": "中国南方 → 印尼 → 中国南方",
+            "value": 15379.0,
+            "change": 222.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          },
+          {
+            "code": null,
+            "label": "新加坡 → 印尼 → 中国",
+            "value": 17803.0,
+            "change": 479.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          },
+          {
+            "code": null,
+            "label": "印度东海岸 → 中国北方",
+            "value": 12820.0,
+            "change": 260.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          }
+        ]
+      },
+      "fixtures": [
+        {
+          "label": "巴西图巴朗 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 35.05,
+          "unit": "美元"
+        },
+        {
+          "label": "南非萨尔达尼亚 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 26.36,
+          "unit": "美元"
+        },
+        {
+          "label": "澳洲黑德兰 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 15.5,
+          "unit": "美元"
+        }
+      ],
+      "sales": [],
+      "market_signals": {
+        "capesize": [
+          "澳洲航线 · 可用船舶偏多",
+          "巴西航线 · 窄幅波动"
+        ]
+      },
+      "grouped_complete": false
     },
     {
       "title": "12月4日国际干散货航运市场日报",
