@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-14T16:21:26.820261",
-  "timestamp_beijing": "2026-12-15T00:21:26.820263+08:00",
+  "timestamp": "2026-12-14T16:31:13.999377",
+  "timestamp_beijing": "2026-12-15T00:31:13.999378+08:00",
   "date_beijing": "2026-12-15",
   "refresh_interval_minutes": 5,
   "source_message": {
     "gmail_message_id": "1a262fefb9c1593c",
     "subject": "SSY SINGAPORE REPORT- 11 DEC 2026",
     "received_at": "2026-12-11T10:45:03+08:00",
-    "synced_at": "2026-12-15T00:21:11.075084+08:00"
+    "synced_at": "2026-12-15T00:30:59.361001+08:00"
   },
   "baltic": {
     "data": [
@@ -54,18 +54,18 @@
       {
         "code": "BCTI",
         "name": "BCTI",
-        "value": 2880.0,
-        "daily_percent": 0.0,
-        "change": 0.0,
-        "date": "2026-12-11"
+        "value": 2890.0,
+        "daily_percent": 0.35,
+        "change": 10.0,
+        "date": "2026-12-14"
       },
       {
         "code": "BDTI",
         "name": "BDTI",
-        "value": 5035.0,
-        "daily_percent": -2.8,
-        "change": -145.0,
-        "date": "2026-12-11"
+        "value": 4865.0,
+        "daily_percent": -3.38,
+        "change": -170.0,
+        "date": "2026-12-14"
       },
       {
         "code": "BLNG",
@@ -78,15 +78,15 @@
       {
         "code": "BLPG",
         "name": "BLPG",
-        "value": 23825.0,
-        "daily_percent": -1.34,
-        "change": -324.0,
-        "date": "2026-12-11"
+        "value": 23185.0,
+        "daily_percent": -2.69,
+        "change": -640.0,
+        "date": "2026-12-14"
       }
     ],
     "error": null,
     "source_url": "https://www.hifleet.com/shipping/",
-    "updated_at": "2026-12-14T16:21:24.062993"
+    "updated_at": "2026-12-14T16:31:12.856709"
   },
   "cbfi": {
     "name": "China Coastal Bulk Freight Index",
@@ -279,32 +279,32 @@
     "previous_date": "2026-12-04",
     "current_date": "2026-12-11",
     "source_url": "https://www.sse.net.cn/index/singleIndex?indexType=cbfi",
-    "updated_at": "2026-12-14T16:21:24.652681"
+    "updated_at": "2026-12-14T16:31:11.977497"
   },
   "crude": {
     "cl": {
       "code": "CL",
       "name": "WTI Crude",
-      "latest": 77.951,
-      "open": 77.89,
+      "latest": 77.808,
+      "open": 77.74,
       "previous_close": 77.2,
-      "change_from_open": 0.061,
-      "change_percent_from_open": 0.0783,
+      "change_from_open": 0.068,
+      "change_percent_from_open": 0.0875,
       "source_url": "https://finance.sina.com.cn/futures/quotes/CL.shtml?id=27",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.282969"
+      "updated_at": "2026-12-14T16:31:10.737396"
     },
     "oil": {
       "code": "OIL",
       "name": "Brent Crude CFD",
-      "latest": 85.435,
-      "open": 85.35,
+      "latest": 85.112,
+      "open": 85.16,
       "previous_close": 84.77,
-      "change_from_open": 0.085,
-      "change_percent_from_open": 0.0996,
+      "change_from_open": -0.048,
+      "change_percent_from_open": -0.0564,
       "source_url": "https://finance.sina.com.cn/futures/quotes/OIL.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.282014"
+      "updated_at": "2026-12-14T16:31:10.737182"
     }
   },
   "iron_ore": {
@@ -319,7 +319,7 @@
     },
     "change_percent": -0.42,
     "source_url": "https://index.mysteel.com/xpic/detail.html?tabName=kuangsi",
-    "updated_at": "2026-12-14T16:21:24.654594"
+    "updated_at": "2026-12-14T16:31:10.457846"
   },
   "boc_usd": {
     "currency": "美元",
@@ -328,87 +328,109 @@
     "spot_sell": 671.14,
     "cash_sell": 671.14,
     "conversion_price": 670.57,
-    "published_at": "2026/12/15 00:19:58",
-    "published_time": "00:19:58",
+    "published_at": "2026/12/15 00:29:58",
+    "published_time": "00:29:58",
     "source_url": "https://www.boc.cn/sourcedb/whpj/",
-    "updated_at": "2026-12-14T16:21:26.819076"
+    "updated_at": "2026-12-14T16:31:13.998567"
   },
   "forex": {
     "DINIW": {
       "code": "DINIW",
       "title": "US Dollar Index",
-      "latest": 105.8737,
+      "latest": 105.9004,
       "open": 105.493,
       "previous_close": 105.4948,
-      "change_from_open": 0.3807,
-      "change_percent_from_open": 0.3609,
+      "change_from_open": 0.4074,
+      "change_percent_from_open": 0.3862,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/DINIW.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.283428"
+      "updated_at": "2026-12-14T16:31:10.737980"
     },
     "EURUSD": {
       "code": "EURUSD",
       "title": "EUR/USD",
-      "latest": 1.0747,
+      "latest": 1.0744,
       "open": 1.0785,
       "previous_close": 1.0782,
-      "change_from_open": -0.0038,
-      "change_percent_from_open": -0.3523,
+      "change_from_open": -0.0041,
+      "change_percent_from_open": -0.3802,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/EURUSD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.282689"
+      "updated_at": "2026-12-14T16:31:10.746973"
     },
     "GBPUSD": {
       "code": "GBPUSD",
       "title": "GBP/USD",
-      "latest": 1.2868,
+      "latest": 1.2862,
       "open": 1.2924,
       "previous_close": 1.2921,
-      "change_from_open": -0.0056,
-      "change_percent_from_open": -0.4333,
+      "change_from_open": -0.0062,
+      "change_percent_from_open": -0.4797,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/GBPUSD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.281600"
+      "updated_at": "2026-12-14T16:31:10.747780"
     },
     "USDCNY": {
       "code": "USDCNY",
       "title": "USD/CNY",
       "latest": 6.694,
       "open": 6.6817,
-      "previous_close": 6.6939,
+      "previous_close": 6.694,
       "change_from_open": 0.0123,
       "change_percent_from_open": 0.1841,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDCNY.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.458185"
+      "updated_at": "2026-12-14T16:31:11.070263"
     },
     "USDHKD": {
       "code": "USDHKD",
       "title": "USD/HKD",
-      "latest": 7.834,
+      "latest": 7.8339,
       "open": 7.8297,
       "previous_close": 7.83,
-      "change_from_open": 0.0043,
-      "change_percent_from_open": 0.0549,
+      "change_from_open": 0.0042,
+      "change_percent_from_open": 0.0536,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDHKD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.458995"
+      "updated_at": "2026-12-14T16:31:10.938759"
     },
     "USDJPY": {
       "code": "USDJPY",
       "title": "USD/JPY",
-      "latest": 161.83,
+      "latest": 161.82,
       "open": 161.36,
       "previous_close": 161.38,
-      "change_from_open": 0.47,
-      "change_percent_from_open": 0.2913,
+      "change_from_open": 0.46,
+      "change_percent_from_open": 0.2851,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDJPY.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-14T16:21:23.458593"
+      "updated_at": "2026-12-14T16:31:10.939062"
     }
   },
   "bunker_index": {
     "ports": [
+      {
+        "port": "Busan",
+        "country": "KR",
+        "ifo380": "580.00",
+        "ifo380_change": "-10.00",
+        "vlsfo": "770.00",
+        "vlsfo_change": "10.00",
+        "mgo": "980.00",
+        "mgo_change": "30.00",
+        "date": "14 Dec"
+      },
+      {
+        "port": "Singapore",
+        "country": "SG",
+        "ifo380": "566.50",
+        "ifo380_change": "-9.00",
+        "vlsfo": "776.00",
+        "vlsfo_change": "-20.00",
+        "mgo": "970.00",
+        "mgo_change": "-15.50",
+        "date": "14 Dec"
+      },
       {
         "port": "Fujairah",
         "country": "AE",
@@ -452,32 +474,10 @@
         "mgo": "945.00",
         "mgo_change": "-10.00",
         "date": "14 Dec"
-      },
-      {
-        "port": "Busan",
-        "country": "KR",
-        "ifo380": "580.00",
-        "ifo380_change": "-10.00",
-        "vlsfo": "770.00",
-        "vlsfo_change": "10.00",
-        "mgo": "980.00",
-        "mgo_change": "30.00",
-        "date": "14 Dec"
-      },
-      {
-        "port": "Singapore",
-        "country": "SG",
-        "ifo380": "566.50",
-        "ifo380_change": "-9.00",
-        "vlsfo": "776.00",
-        "vlsfo_change": "-20.00",
-        "mgo": "970.00",
-        "mgo_change": "-15.50",
-        "date": "14 Dec"
       }
     ],
     "source_url": "https://www.bunkerindex.com/",
-    "updated_at": "2026-12-14T16:21:25.411524",
+    "updated_at": "2026-12-14T16:31:12.666381",
     "fallback_used": false,
     "fallback_source": null,
     "error": null
