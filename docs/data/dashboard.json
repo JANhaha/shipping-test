@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-18T14:31:48.252957",
-  "timestamp_beijing": "2026-12-18T22:31:48.252963+08:00",
+  "timestamp": "2026-12-18T14:41:26.209796",
+  "timestamp_beijing": "2026-12-18T22:41:26.209798+08:00",
   "date_beijing": "2026-12-18",
   "refresh_interval_minutes": 5,
   "source_message": {
     "gmail_message_id": "1a28707e18273421",
     "subject": "SSY SINGAPORE REPORT- 18 DEC 2026",
     "received_at": "2026-12-18T10:42:20+08:00",
-    "synced_at": "2026-12-18T22:31:29.420229+08:00"
+    "synced_at": "2026-12-18T22:41:07.217019+08:00"
   },
   "baltic": {
     "data": [
@@ -86,225 +86,37 @@
     ],
     "error": null,
     "source_url": "https://www.hifleet.com/shipping/",
-    "updated_at": "2026-12-18T14:31:44.551739"
+    "updated_at": "2026-12-18T14:41:22.666094"
   },
   "cbfi": {
-    "name": "China Coastal Bulk Freight Index",
-    "overview": {
-      "route": "综合指数",
-      "ship_type": "",
-      "previous": 1293.75,
-      "current": 1377.12,
-      "change_percent": 6.4
-    },
-    "highlights": [
-      {
-        "route": "综合指数",
-        "ship_type": "",
-        "previous": 1293.75,
-        "current": 1377.12,
-        "change_percent": 6.4
-      },
-      {
-        "route": "沿海干散货指数",
-        "ship_type": "",
-        "previous": 1260.38,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "煤炭货种指数",
-        "ship_type": "",
-        "previous": 1377.4,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-广州",
-        "ship_type": "6-7万DWT",
-        "previous": 1247.74,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-广州",
-        "ship_type": "5-6万DWT",
-        "previous": 1278.42,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-厦门",
-        "ship_type": "5-6万DWT",
-        "previous": 1056.18,
-        "current": null,
-        "change_percent": null
-      }
-    ],
-    "routes": [
-      {
-        "route": "秦皇岛-广州",
-        "ship_type": "6-7万DWT",
-        "previous": 1247.74,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-广州",
-        "ship_type": "5-6万DWT",
-        "previous": 1278.42,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-厦门",
-        "ship_type": "5-6万DWT",
-        "previous": 1056.18,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-福州",
-        "ship_type": "3-4万DWT",
-        "previous": 962.73,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-上海",
-        "ship_type": "4-5万DWT",
-        "previous": 1431.41,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "黄骅-上海",
-        "ship_type": "3-4万DWT",
-        "previous": 1024.64,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "天津-上海",
-        "ship_type": "2-3万DWT",
-        "previous": 1441.32,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "京唐/曹妃甸-宁波",
-        "ship_type": "4-5万DWT",
-        "previous": 1414.61,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-宁波",
-        "ship_type": "1.5-2万DWT",
-        "previous": 1345.01,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-张家港",
-        "ship_type": "4-5万DWT",
-        "previous": 1413.78,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-张家港",
-        "ship_type": "2-3万DWT",
-        "previous": 1357.81,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "天津-镇江",
-        "ship_type": "2-3万DWT",
-        "previous": 1386.26,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "天津-镇江",
-        "ship_type": "1-1.5万DWT",
-        "previous": 1565.63,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "秦皇岛-南京",
-        "ship_type": "3-4万DWT",
-        "previous": 1390.03,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "锦州-广州",
-        "ship_type": "5-6万DWT",
-        "previous": 1336.07,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "营口-深圳",
-        "ship_type": "4-5万DWT",
-        "previous": 1236.05,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "青岛/日照-张家港",
-        "ship_type": "2-3万DWT",
-        "previous": 736.33,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "北仑-镇江",
-        "ship_type": "3-4万DWT",
-        "previous": 1089.05,
-        "current": null,
-        "change_percent": null
-      },
-      {
-        "route": "舟山-张家港",
-        "ship_type": "0.5-1万DWT",
-        "previous": 1120.19,
-        "current": null,
-        "change_percent": null
-      }
-    ],
-    "previous_date": "2026-12-11",
-    "current_date": "2026-12-18",
+    "error": "Unable to parse CBFI page.",
     "source_url": "https://www.sse.net.cn/index/singleIndex?indexType=cbfi",
-    "updated_at": "2026-12-18T14:31:44.187349"
+    "updated_at": "2026-12-18T14:41:24.003209"
   },
   "crude": {
     "cl": {
       "code": "CL",
       "name": "WTI Crude",
-      "latest": 80.743,
-      "open": 80.7,
+      "latest": 80.824,
+      "open": 80.78,
       "previous_close": 80.91,
-      "change_from_open": 0.043,
-      "change_percent_from_open": 0.0533,
+      "change_from_open": 0.044,
+      "change_percent_from_open": 0.0545,
       "source_url": "https://finance.sina.com.cn/futures/quotes/CL.shtml?id=27",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.527070"
+      "updated_at": "2026-12-18T14:41:21.688426"
     },
     "oil": {
       "code": "OIL",
       "name": "Brent Crude CFD",
-      "latest": 87.946,
-      "open": 87.89,
+      "latest": 87.955,
+      "open": 87.92,
       "previous_close": 87.71,
-      "change_from_open": 0.056,
-      "change_percent_from_open": 0.0637,
+      "change_from_open": 0.035,
+      "change_percent_from_open": 0.0398,
       "source_url": "https://finance.sina.com.cn/futures/quotes/OIL.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.526981"
+      "updated_at": "2026-12-18T14:41:21.688127"
     }
   },
   "iron_ore": {
@@ -319,56 +131,56 @@
     },
     "change_percent": -0.87,
     "source_url": "https://index.mysteel.com/xpic/detail.html?tabName=kuangsi",
-    "updated_at": "2026-12-18T14:31:43.383851"
+    "updated_at": "2026-12-18T14:41:21.012396"
   },
   "boc_usd": {
     "currency": "美元",
-    "spot_buy": 669.37,
-    "cash_buy": 669.37,
-    "spot_sell": 672.18,
-    "cash_sell": 672.18,
+    "spot_buy": 669.39,
+    "cash_buy": 669.39,
+    "spot_sell": 672.2,
+    "cash_sell": 672.2,
     "conversion_price": 670.6,
-    "published_at": "2026/12/18 22:25:21",
-    "published_time": "22:25:21",
+    "published_at": "2026/12/18 22:39:27",
+    "published_time": "22:39:27",
     "source_url": "https://www.boc.cn/sourcedb/whpj/",
-    "updated_at": "2026-12-18T14:31:44.766027"
+    "updated_at": "2026-12-18T14:41:24.874416"
   },
   "forex": {
     "DINIW": {
       "code": "DINIW",
       "title": "US Dollar Index",
-      "latest": 106.3114,
+      "latest": 106.3561,
       "open": 106.0789,
       "previous_close": 106.068,
-      "change_from_open": 0.2325,
-      "change_percent_from_open": 0.2192,
+      "change_from_open": 0.2772,
+      "change_percent_from_open": 0.2613,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/DINIW.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.526364"
+      "updated_at": "2026-12-18T14:41:21.688501"
     },
     "EURUSD": {
       "code": "EURUSD",
       "title": "EUR/USD",
-      "latest": 1.0686,
+      "latest": 1.0682,
       "open": 1.0719,
       "previous_close": 1.0723,
-      "change_from_open": -0.0033,
-      "change_percent_from_open": -0.3079,
+      "change_from_open": -0.0037,
+      "change_percent_from_open": -0.3452,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/EURUSD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.526687"
+      "updated_at": "2026-12-18T14:41:21.686884"
     },
     "GBPUSD": {
       "code": "GBPUSD",
       "title": "GBP/USD",
-      "latest": 1.2787,
+      "latest": 1.2772,
       "open": 1.2788,
       "previous_close": 1.2786,
-      "change_from_open": -0.0001,
-      "change_percent_from_open": -0.0078,
+      "change_from_open": -0.0016,
+      "change_percent_from_open": -0.1251,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/GBPUSD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.525963"
+      "updated_at": "2026-12-18T14:41:21.688318"
     },
     "USDCNY": {
       "code": "USDCNY",
@@ -380,57 +192,35 @@
       "change_percent_from_open": -0.003,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDCNY.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.526834"
+      "updated_at": "2026-12-18T14:41:21.687599"
     },
     "USDHKD": {
       "code": "USDHKD",
       "title": "USD/HKD",
-      "latest": 7.8356,
+      "latest": 7.8354,
       "open": 7.8348,
       "previous_close": 7.8348,
-      "change_from_open": 0.0008,
-      "change_percent_from_open": 0.0102,
+      "change_from_open": 0.0006,
+      "change_percent_from_open": 0.0077,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDHKD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.727660"
+      "updated_at": "2026-12-18T14:41:21.893770"
     },
     "USDJPY": {
       "code": "USDJPY",
       "title": "USD/JPY",
-      "latest": 161.59,
+      "latest": 161.64,
       "open": 161.56,
       "previous_close": 161.51,
-      "change_from_open": 0.03,
-      "change_percent_from_open": 0.0186,
+      "change_from_open": 0.08,
+      "change_percent_from_open": 0.0495,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDJPY.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-18T14:31:44.705137"
+      "updated_at": "2026-12-18T14:41:21.894078"
     }
   },
   "bunker_index": {
     "ports": [
-      {
-        "port": "Kaohsiung",
-        "country": "TW",
-        "ifo380": "765.00",
-        "ifo380_change": "10.00",
-        "vlsfo": "805.00",
-        "vlsfo_change": "10.00",
-        "mgo": "1050.00",
-        "mgo_change": "40.00",
-        "date": "18 Dec"
-      },
-      {
-        "port": "Hong Kong",
-        "country": "HK",
-        "ifo380": "645.00",
-        "ifo380_change": "25.00",
-        "vlsfo": "800.00",
-        "vlsfo_change": "20.00",
-        "mgo": "980.00",
-        "mgo_change": "10.00",
-        "date": "18 Dec"
-      },
       {
         "port": "Busan",
         "country": "KR",
@@ -474,10 +264,32 @@
         "mgo": "1334.50",
         "mgo_change": "-2.00",
         "date": "18 Dec"
+      },
+      {
+        "port": "Kaohsiung",
+        "country": "TW",
+        "ifo380": "765.00",
+        "ifo380_change": "10.00",
+        "vlsfo": "805.00",
+        "vlsfo_change": "10.00",
+        "mgo": "1050.00",
+        "mgo_change": "40.00",
+        "date": "18 Dec"
+      },
+      {
+        "port": "Hong Kong",
+        "country": "HK",
+        "ifo380": "645.00",
+        "ifo380_change": "25.00",
+        "vlsfo": "800.00",
+        "vlsfo_change": "20.00",
+        "mgo": "980.00",
+        "mgo_change": "10.00",
+        "date": "18 Dec"
       }
     ],
     "source_url": "https://www.bunkerindex.com/",
-    "updated_at": "2026-12-18T14:31:48.251825",
+    "updated_at": "2026-12-18T14:41:26.208784",
     "fallback_used": false,
     "fallback_source": null,
     "error": null
