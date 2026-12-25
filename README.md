@@ -64,6 +64,7 @@ py scripts/full_refresh.py
 - `docs/data/dashboard.json`
 - `docs/data/shipping_data.json`
 - `docs/data/map_data.json`
+- `docs/data/route_rentals.json`（独立的现货报价，地图服务异常时仍可更新）
 
 ## 生成《漢洋海运·热点解码》
 

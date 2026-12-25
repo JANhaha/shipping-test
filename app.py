@@ -7,6 +7,7 @@ from data.dashboard_service import ShippingDashboardService
 from data.gmail_service import GmailShippingDataService
 from data.gmail_store import init_db
 from data.map_data_service import BalticMapDataService
+from data.route_rentals import get_route_rentals
 from data.shipping_data_payload import build_shipping_data_payload
 
 
@@ -88,6 +89,11 @@ def shipping_data():
 @app.route("/api/map-data", methods=["GET"])
 def map_data():
     return jsonify(map_data_service.get_map_data())
+
+
+@app.route("/api/route-rentals")
+def route_rentals():
+    return jsonify(get_route_rentals())
 
 
 @app.route("/api/shipping-data/sync", methods=["POST"])

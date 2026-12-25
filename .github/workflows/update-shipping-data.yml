@@ -98,10 +98,10 @@ jobs:
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add docs/data/mysteel_reports.json
           if [[ "$SHIPPING_REFRESH" == "success" ]]; then
-            git add docs/data/shipping_data.json docs/data/map_data.json docs/data/dashboard.json docs/data/refresh_status.json
+            git add docs/data/shipping_data.json docs/data/map_data.json docs/data/route_rentals.json docs/data/dashboard.json docs/data/refresh_status.json
           else
             # Drop partial outputs from this disposable runner checkout before rebasing.
-            git restore -- docs/data/shipping_data.json docs/data/map_data.json docs/data/dashboard.json docs/data/refresh_status.json
+            git restore -- docs/data/shipping_data.json docs/data/map_data.json docs/data/route_rentals.json docs/data/dashboard.json docs/data/refresh_status.json
           fi
           if git diff --cached --quiet; then
             echo "No shipping data changes to publish."

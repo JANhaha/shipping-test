@@ -12,6 +12,12 @@ from data.shipping_message_selector import get_latest_target_message
 CATEGORY_ORDER = ["指数类", "航线日报", "FFA", "矿石煤焦", "成交报告", "其他"]
 ROUTE_CODE_PATTERN = re.compile(r"\b([A-Z]{1,4}\d{1,2}[A-Z]?(?:_[0-9]{2,3})?)\b")
 ROUTE_TABLE_COLUMNS = ["航线代码", "航线", "数值", "涨跌"]
+# A weighted index footer repeats the last route code before a publication
+# time. Its "13:00" can otherwise overwrite the real quote with 13 and 00.
+INDEX_FOOTER = re.compile(
+    r"^\s*\d+(?:\.\d+)?\s*%\s*Baltic\s*(?:Capesize|Panamax|Supramax|Handysize)\s*Index",
+    re.IGNORECASE,
+)
 
 
 def build_attachment_dashboard(limit=300):
@@ -102,6 +108,8 @@ def build_route_market_snapshot_from_categories(categories):
                 if not isinstance(row, list) or len(row) < 4:
                     continue
                 code, route_name, value, change = row[:4]
+                if INDEX_FOOTER.match(str(route_name)):
+                    continue
                 normalized = _normalize_route_code(code)
                 if not normalized:
                     continue
@@ -318,7 +326,7 @@ def _extract_route_table(text):
 
 def _parse_route_segment(code, segment):
     segment = re.sub(r"\s+", " ", segment).strip()
-    if not segment:
+    if not segment or INDEX_FOOTER.match(segment):
         return None
 
     number_pattern = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?")
@@ -351,6 +359,8 @@ def _normalize_route_code(value):
     code = re.sub(r"\s+", "", code)
     if code.endswith("_38") or code.endswith("_63"):
         return code[:-3]
+    if re.fullmatch(r"C\d{1,2}[A-Z]?_182", code):
+        return code[:-4]
     return code
 
 

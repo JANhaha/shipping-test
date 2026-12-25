@@ -208,7 +208,7 @@
   </style>
   <link rel="stylesheet" href="/assets/ocean-ui.css?v=20261125r3">
   <link rel="stylesheet" href="/assets/route-tools.css?v=20261125r3">
-  <script src="/assets/wechat-lock.js?v=20260820r1"></script>
+  <script defer src="/assets/wechat-lock.js?v=20260820r1"></script>
 </head>
 <body class="page-rentals route-tool">
   <header class="site-header">
@@ -243,8 +243,9 @@
         </div>
         <div class="status-card">
           <div class="status-label">最新市场快照</div>
-          <div id="heroStatus" class="status-value">加载中</div>
+          <div id="heroStatus" class="status-value" role="status">加载中</div>
           <div id="sourceMeta" class="meta" style="margin-top:8px">正在读取航线租金快照</div>
+          <button id="retryBtn" type="button" style="grid-column:1/-1;justify-self:start;padding:6px 12px;border:1px solid currentColor;border-radius:6px;background:white;color:var(--accent);cursor:pointer" hidden>重新加载报价</button>
           <div class="toolbar">
             <button id="refreshBtn" class="button" type="button">刷新数据</button>
           </div>
@@ -339,14 +340,15 @@
   </main>
 
   <script>
-    const DATA_URL = "/api/map-data";
+    const DATA_URL = "/api/route-rentals";
+    const MAP_URL = "/api/map-data";
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
     const SPOT_GROUPS = ["Capesize", "Panamax", "Supramax", "Handysize"];
     const GROUPS = ["全部", ...SPOT_GROUPS];
     let activeGroup = "全部";
     let routeRows = [];
     let ffaRows = [];
-    let rentalLoading = false;
+    let rentalLoading = null;
     let rentalSignature = "";
 
     const BEIJING_TIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
@@ -366,7 +368,8 @@
     };
     const maybe = (value) => value === null || value === undefined || value === "" ? "-" : value;
     const parseNumber = (value) => {
-      const num = Number(String(value ?? "").replace(/,/g, "").replace(/[^\d.+-]/g, ""));
+      const text = String(value ?? "").trim().replace(/,/g, "");
+      const num = text ? Number(text) : NaN;
       return Number.isFinite(num) ? num : null;
     };
     const parseTime = (value) => {
@@ -380,12 +383,6 @@
       const date = parseTime(value);
       return date ? `${BEIJING_TIME_FORMATTER.format(date)} 北京时间` : "-";
     };
-    const rentalPayloadSignature = (payload) => [
-      payload?.updated_at_beijing || payload?.updated_at || "",
-      payload?.source_message?.gmail_message_id || "",
-      payload?.source_message?.synced_at || "",
-      payload?.route_count || 0,
-    ].join("|");
     const signedText = (value) => {
       const text = String(value ?? "").trim();
       if (!text || text === "-") return "-";
@@ -415,7 +412,11 @@
 
     function flattenRoutes(payload) {
       const rows = [];
-      for (const segment of payload.segments || []) {
+      const segments = payload.routes ? [{
+        title: "Dry",
+        indexes: [{ routes: Object.values(payload.routes).map((market_data) => ({ market_data })) }],
+      }] : payload.segments;
+      for (const segment of segments || []) {
         for (const index of segment.indexes || []) {
           for (const route of index.routes || []) {
             const marketData = route.market_data;
@@ -458,7 +459,7 @@
       });
     }
 
-    function renderMetrics(payload) {
+    function renderMetrics() {
       const valid = routeRows.filter((row) => row.changeNumber !== null);
       const up = valid.filter((row) => row.changeNumber > 0);
       const down = valid.filter((row) => row.changeNumber < 0);
@@ -469,9 +470,6 @@
       document.getElementById("largestMove").textContent = largest ? signedText(largest.change) : "-";
       document.getElementById("largestMove").className = `metric-value ${largest ? signClass(largest.changeNumber) : ""}`;
       document.getElementById("largestMoveMeta").textContent = largest ? `${largest.code} / ${largest.group}` : "-";
-      document.getElementById("snapshotTime").textContent = `快照 ${timeText(payload.updated_at_beijing || payload.updated_at)}`;
-      document.getElementById("sourceMeta").textContent = `漢洋海运 | ${timeText(payload.source_message?.received_at)}`;
-      document.getElementById("heroStatus").textContent = `${routeRows.length} 条现货航线`;
       document.getElementById("chartMeta").textContent = `现货 ${routeRows.length} 条 / Dry FFA ${ffaRows.length} 条单独参考`;
     }
 
@@ -694,68 +692,114 @@
       renderTable();
     }
 
-    async function loadData(options = {}) {
-      if (rentalLoading) return;
-      const background = Boolean(options.background);
-      rentalLoading = true;
-      const btn = document.getElementById("refreshBtn");
-      if (!background) {
-        btn.disabled = true;
-        document.getElementById("heroStatus").textContent = "加载中";
-      }
+    async function readRentals(url, timeout) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
       try {
-        const response = await fetch(`${DATA_URL}?ts=${Date.now()}`, { cache: "no-store" });
+        const response = await fetch(`${url}?ts=${Date.now()}`, {
+          cache: "no-store", signal: controller.signal,
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
-        const incomingSignature = rentalPayloadSignature(payload);
-        const snapshotChanged = Boolean(
-          background && rentalSignature && incomingSignature !== rentalSignature
-        );
-        if (background && !snapshotChanged) {
-          document.getElementById("heroStatus").textContent = `${routeRows.length} 条现货航线`;
-          document.getElementById("sourceMeta").textContent =
-            `页面已检查 ${BEIJING_TIME_FORMATTER.format(new Date())} | 漢洋海运 | 更新时间 ${timeText(payload.source_message?.received_at)}`;
-          return;
-        }
-        const scrollX = window.scrollX;
-        const scrollY = window.scrollY;
-        const allRows = flattenRoutes(payload);
-        ffaRows = allRows.filter(isFfaRow);
-        routeRows = allRows.filter((row) => !isFfaRow(row) && SPOT_GROUPS.includes(row.group));
-        rentalSignature = incomingSignature;
-        renderMetrics(payload);
-        renderMarketCharts();
-        renderLeaders();
-        renderFfaReference();
-        renderFilteredViews();
-        if (snapshotChanged) {
-          document.getElementById("heroStatus").textContent = `已自动更新 · ${routeRows.length} 条现货`;
-          document.getElementById("sourceMeta").textContent =
-            `地图快照 ${timeText(payload.updated_at_beijing || payload.updated_at)} | 漢洋海运 | 阅读位置保持不变`;
-          requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
-        }
-      } catch (error) {
-        document.getElementById("heroStatus").textContent = "加载失败";
-        document.getElementById("sourceMeta").textContent = String(error);
-        document.getElementById("routeGrid").innerHTML = `<div class="empty">加载失败：${esc(String(error))}</div>`;
+        const rows = flattenRoutes(payload);
+        const spot = rows.filter((row) => !isFfaRow(row) && SPOT_GROUPS.includes(row.group)
+          && row.valueNumber !== null && row.changeNumber !== null && parseTime(row.receivedAt));
+        if (!spot.length) throw new Error("没有有效的现货报价");
+        return { payload, spot, ffa: rows.filter(isFfaRow) };
       } finally {
-        if (!background) btn.disabled = false;
-        rentalLoading = false;
+        clearTimeout(timer);
       }
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", async () => {
-      const scrollX = window.scrollX;
-      const scrollY = window.scrollY;
-      await loadData();
-      requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
-    });
-    window.addEventListener("focus", () => loadData({ background: true }));
+    async function readPrimary() {
+      try {
+        return await readRentals(DATA_URL, 10000);
+      } catch (error) {
+        if (error.name === "AbortError") throw error;
+        await new Promise(resolve => setTimeout(resolve, 600));
+        return readRentals(DATA_URL, 6000);
+      }
+    }
+
+    let retryTimer;
+    async function updateRentals() {
+      clearTimeout(retryTimer);
+      const status = document.getElementById("heroStatus");
+      const meta = document.getElementById("sourceMeta");
+      const retry = document.getElementById("retryBtn");
+      retry.hidden = true;
+      if (!rentalSignature) {
+        status.textContent = "加载中";
+        meta.textContent = "正在读取航线报价";
+      }
+      try {
+        let result;
+        let fromMap = false;
+        try {
+          result = await readPrimary();
+        } catch (error) {
+          // Do not downgrade an existing full table to the smaller map subset.
+          if (rentalSignature) throw error;
+          meta.textContent = "正在从航线地图读取备用报价";
+          result = await readRentals(MAP_URL, 15000);
+          fromMap = true;
+        }
+        const { payload, spot, ffa } = result;
+        const quoteTime = timeText(payload.source_message?.received_at || spot[0].receivedAt);
+        const previous = fromMap ? (payload.quotes_fallback ?? payload.fallback) : payload.fallback;
+        const signature = JSON.stringify([spot, ffa]);
+        if (signature !== rentalSignature) {
+          const scrollX = window.scrollX;
+          const scrollY = window.scrollY;
+          const hadTable = Boolean(rentalSignature);
+          routeRows = spot;
+          ffaRows = ffa;
+          renderMetrics();
+          renderMarketCharts();
+          renderLeaders();
+          renderFfaReference();
+          renderFilteredViews();
+          rentalSignature = signature;
+          if (hadTable) requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
+        }
+        status.textContent = `${spot.length} 条现货航线`;
+        meta.textContent = `${fromMap ? "地图备用报价 · " : ""}${previous ? "沿用上期 · " : ""}报价邮件收到于 ${quoteTime}`;
+        document.getElementById("snapshotTime").textContent = `邮件时间 ${quoteTime}`;
+        if (fromMap) {
+          retry.hidden = false;
+          retryTimer = setTimeout(loadData, 30000);
+        }
+        return !fromMap && !previous;
+      } catch (error) {
+        const retained = Boolean(rentalSignature);
+        status.textContent = retained ? "更新失败，保留上次报价" : "暂时无法加载报价";
+        meta.textContent = retained
+          ? `上次报价邮件 ${timeText(routeRows[0].receivedAt)}，稍后自动重试。`
+          : "请检查网络，30 秒后自动重试。";
+        retry.hidden = false;
+        if (!retained) {
+          document.getElementById("routeGrid").innerHTML = '<div class="empty">暂时无法读取报价，请稍后重试。</div>';
+          retryTimer = setTimeout(loadData, 30000);
+        }
+        return false;
+      }
+    }
+
+    function loadData() {
+      if (!rentalLoading) {
+        rentalLoading = updateRentals().finally(() => { rentalLoading = null; });
+      }
+      return rentalLoading;
+    }
+
+    document.getElementById("retryBtn").addEventListener("click", loadData);
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    window.addEventListener("focus", loadData);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) loadData({ background: true });
+      if (!document.hidden) loadData();
     });
     loadData();
-    setInterval(() => loadData({ background: true }), AUTO_REFRESH_MS);
+    setInterval(loadData, AUTO_REFRESH_MS);
   </script>
   <div class="legal-disclaimer">免责声明：本文仅代表小编Andy个人观点及个人市场搜集数据汇总，不代表漢洋海运/MANDARINE OCEAN立场，亦不构成任何投资或经营建议。</div>
 </body>

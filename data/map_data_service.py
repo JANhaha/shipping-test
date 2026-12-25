@@ -11,10 +11,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from data.attachment_visualization import (
-    build_route_market_snapshot,
-    get_latest_available_shipping_source_message,
-)
+from data.attachment_visualization import _normalize_route_code
+from data.route_rentals import get_route_rentals
 
 
 class BalticMapDataService:
@@ -41,44 +39,50 @@ class BalticMapDataService:
         self.session.mount("http://", adapter)
         self.root = Path(__file__).resolve().parents[1]
 
-    def get_map_data(self) -> dict[str, Any]:
+    def get_map_data(self, rentals: dict[str, Any] | None = None) -> dict[str, Any]:
+        if rentals is None:
+            rentals = get_route_rentals()
         try:
             response = self.session.get(self.DATA_URL, timeout=self.REQUEST_TIMEOUT)
             response.raise_for_status()
             payload = self._normalize_payload(response.json())
+            if not payload["route_count"]:
+                raise ValueError("Empty route catalogue")
             payload["fallback"] = False
             payload["error"] = None
-            return payload
         except Exception as exc:
-            cached = self._load_cached_payload()
-            if cached:
-                cached["fallback"] = True
-                cached["error"] = None
-                cached["note"] = (
-                    "Route map live fetch failed, using the last successful snapshot: "
-                    f"{exc}"
-                )
-                return cached
-            now = datetime.now()
-            now_beijing = datetime.now(self.BEIJING_TZ)
-            return {
-                "title": "MAP DATA",
-                "description": "",
-                "segments": [],
-                "route_count": 0,
-                "index_count": 0,
-                "fallback": False,
-                "error": f"Route map fetch failed: {exc}",
-                "updated_at": now.isoformat(),
-                "updated_at_beijing": now_beijing.isoformat(),
-            }
+            payload = self._load_cached_payload()
+            if not payload or not payload.get("route_count"):
+                return {
+                    "title": "MAP DATA", "description": "", "segments": [],
+                    "route_count": 0, "index_count": 0, "fallback": False,
+                    "error": f"Route map fetch failed: {exc}",
+                }
+            payload["fallback"] = True
+            payload["error"] = None
+            payload["note"] = "Using cached route geometry. Quotes are refreshed separately."
+            print(f"Using cached Baltic route geometry: {exc}")
+
+        # Reuse only geometry, never the quote belonging to a previous email.
+        payload["geometry_updated_at_beijing"] = (
+            payload.get("geometry_updated_at_beijing") or payload.get("updated_at_beijing")
+        )
+        payload["quotes_fallback"] = rentals["fallback"]
+        payload["source_message"] = rentals["source_message"]
+        for segment in payload["segments"]:
+            for index in segment["indexes"]:
+                for route in index["routes"]:
+                    code = _normalize_route_code(route["code"])
+                    route["market_data"] = rentals["routes"].get(code)
+        now = datetime.now(self.BEIJING_TZ)
+        payload["updated_at"] = now.astimezone(timezone.utc).isoformat()
+        payload["updated_at_beijing"] = now.isoformat()
+        return payload
 
     def _normalize_payload(self, raw: dict[str, Any]) -> dict[str, Any]:
         segments: list[dict[str, Any]] = []
         route_count = 0
         index_count = 0
-        route_snapshot = build_route_market_snapshot(limit=300)
-        latest_message = get_latest_available_shipping_source_message()
 
         for segment in raw.get("segments", []):
             segment_title = segment.get("title") or "Unknown"
@@ -90,9 +94,6 @@ class BalticMapDataService:
                     route_count += 1
                     route_points = self._parse_route_points(route.get("routeJson"))
                     route_code = (route.get("title") or "").strip()
-                    market_data = route_snapshot.get(route_code) or route_snapshot.get(
-                        route_code.replace(" ", "")
-                    )
                     routes.append(
                         {
                             "code": route_code,
@@ -103,7 +104,6 @@ class BalticMapDataService:
                             "force_pacific_route": bool(route.get("forcePacificRoute")),
                             "path_points": route_points,
                             "points": self._parse_label_points(route.get("points")),
-                            "market_data": market_data,
                         }
                     )
                 normalized_indexes.append(
@@ -120,8 +120,6 @@ class BalticMapDataService:
                 }
             )
 
-        now = datetime.now()
-        now_beijing = datetime.now(self.BEIJING_TZ)
         return {
             "title": "MAP DATA",
             "source_title": raw.get("title") or "",
@@ -129,14 +127,7 @@ class BalticMapDataService:
             "segments": segments,
             "route_count": route_count,
             "index_count": index_count,
-            "source_message": {
-                "gmail_message_id": latest_message.get("gmail_message_id") if latest_message else None,
-                "subject": latest_message.get("subject") if latest_message else None,
-                "received_at": latest_message.get("received_at") if latest_message else None,
-                "synced_at": latest_message.get("synced_at") if latest_message else None,
-            },
-            "updated_at": now.isoformat(),
-            "updated_at_beijing": now_beijing.isoformat(),
+            "geometry_updated_at_beijing": datetime.now(self.BEIJING_TZ).isoformat(),
         }
 
     def _load_cached_payload(self) -> dict[str, Any] | None:
