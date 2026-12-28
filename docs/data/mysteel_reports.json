@@ -1,9 +1,131 @@
 {
-  "checked_at": "2026-12-28T09:36:01+00:00",
-  "attempted_at": "2026-12-28T09:36:01+00:00",
+  "checked_at": "2026-12-28T09:46:05+00:00",
+  "attempted_at": "2026-12-28T09:46:05+00:00",
   "source_status": "ok",
-  "source_latest_published_at": "2026-12-25T17:25+08:00",
+  "source_latest_published_at": "2026-12-28T17:35+08:00",
   "reports": [
+    {
+      "title": "12月28日国际干散货航运市场日报",
+      "url": "https://haiyun.mysteel.com/a/26122817/A49E5BF49AE50FFE.html",
+      "published_at": "2026-12-28T17:35+08:00",
+      "facts": [],
+      "summary": [],
+      "groups": {
+        "panamax": [
+          {
+            "code": "MP11",
+            "label": "南非萨尔达尼亚 → 中国青岛",
+            "value": 26.9,
+            "change": -0.1,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MP9",
+            "label": "印度巴拉迪布 → 中国唐山",
+            "value": 13.3,
+            "change": -0.1,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MP12",
+            "label": "马来西亚关丹 → 中国镇江",
+            "value": 14.5,
+            "change": 0.0,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          },
+          {
+            "code": "MP13",
+            "label": "澳洲纽卡斯尔 → 中国青岛",
+            "value": 20.4,
+            "change": 0.1,
+            "unit": "美元/吨",
+            "kind": "程租运价指数"
+          }
+        ],
+        "supramax": [
+          {
+            "code": null,
+            "label": "中国南方 → 印尼 → 中国南方",
+            "value": 15785.0,
+            "change": -405.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          },
+          {
+            "code": null,
+            "label": "新加坡 → 印尼 → 中国",
+            "value": 17998.0,
+            "change": -472.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          },
+          {
+            "code": null,
+            "label": "印度东海岸 → 中国北方",
+            "value": 12420.0,
+            "change": -325.0,
+            "unit": "美元/天",
+            "kind": "期租运价指数"
+          }
+        ]
+      },
+      "fixtures": [
+        {
+          "label": "巴西图巴朗 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 37.41,
+          "unit": "美元"
+        },
+        {
+          "label": "南非萨尔达尼亚 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 28.06,
+          "unit": "美元"
+        },
+        {
+          "label": "澳洲黑德兰 → 中国青岛",
+          "vessel": "海岬型",
+          "contract": "程租",
+          "value": 15.77,
+          "unit": "美元"
+        }
+      ],
+      "sales": [
+        {
+          "name": "HINOKI",
+          "vessel": "超灵便型散货船",
+          "dwt": 53549,
+          "year": 2008,
+          "builder": "日本IWAGI",
+          "value": 1480.0,
+          "unit": "万美元"
+        },
+        {
+          "name": "GURNETBAY",
+          "vessel": "灵便型散货船",
+          "dwt": 35762,
+          "year": 2019,
+          "builder": "威海三进",
+          "value": 2310.0,
+          "unit": "万美元"
+        }
+      ],
+      "market_signals": {
+        "capesize": [
+          "船型走势 · 走势分化",
+          "巴西航线 · 交投清淡"
+        ],
+        "panamax": [
+          "船型走势 · 市场偏弱"
+        ]
+      },
+      "grouped_complete": false
+    },
     {
       "title": "12月25日国际干散货航运市场日报",
       "url": "https://haiyun.mysteel.com/a/26122517/ED412E2CF5C561A8.html",
@@ -227,32 +349,6 @@
         ]
       },
       "grouped_complete": false
-    },
-    {
-      "title": "12月21日国际干散货航运市场日报",
-      "url": "https://haiyun.mysteel.com/a/26122117/83359997948B8345.html",
-      "published_at": "2026-12-21T17:54+08:00",
-      "facts": [
-        {
-          "code": "C5",
-          "label": "西澳黑德兰 → 青岛",
-          "value": 15.64,
-          "change": 0.62,
-          "unit": "美元/吨",
-          "kind": "航线运价"
-        },
-        {
-          "code": "C3",
-          "label": "巴西图巴朗 → 青岛",
-          "value": 36.17,
-          "change": 1.51,
-          "unit": "美元/吨",
-          "kind": "航线运价"
-        }
-      ],
-      "summary": [
-        "西澳航线：需求较活跃"
-      ]
     }
   ]
 }
