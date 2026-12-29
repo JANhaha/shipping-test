@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-29T23:11:11.195658",
-  "timestamp_beijing": "2026-12-30T07:11:11.195661+08:00",
+  "timestamp": "2026-12-29T23:21:23.922508",
+  "timestamp_beijing": "2026-12-30T07:21:23.922511+08:00",
   "date_beijing": "2026-12-30",
   "refresh_interval_minutes": 5,
   "source_message": {
     "gmail_message_id": "1a2ba623db1a39d4",
     "subject": "SSY SINGAPORE REPORT- 25 DEC 2026",
     "received_at": "2026-12-28T09:59:21+08:00",
-    "synced_at": "2026-12-30T07:10:49.635539+08:00"
+    "synced_at": "2026-12-30T07:20:53.823463+08:00"
   },
   "baltic": {
     "data": [
@@ -86,7 +86,7 @@
     ],
     "error": null,
     "source_url": "https://www.hifleet.com/shipping/",
-    "updated_at": "2026-12-29T23:10:59.356498"
+    "updated_at": "2026-12-29T23:21:03.203935"
   },
   "cbfi": {
     "name": "China Coastal Bulk Freight Index",
@@ -279,20 +279,20 @@
     "previous_date": "2026-12-18",
     "current_date": "2026-12-25",
     "source_url": "https://www.sse.net.cn/index/singleIndex?indexType=cbfi",
-    "updated_at": "2026-12-29T23:11:00.214455"
+    "updated_at": "2026-12-29T23:21:02.876491"
   },
   "crude": {
     "cl": {
       "code": "CL",
       "name": "WTI Crude",
-      "latest": 78.739,
-      "open": 78.73,
+      "latest": 78.688,
+      "open": 78.68,
       "previous_close": 78.93,
-      "change_from_open": 0.009,
-      "change_percent_from_open": 0.0114,
+      "change_from_open": 0.008,
+      "change_percent_from_open": 0.0102,
       "source_url": "https://finance.sina.com.cn/futures/quotes/CL.shtml?id=27",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.276965"
+      "updated_at": "2026-12-29T23:21:02.915234"
     },
     "oil": {
       "code": "OIL",
@@ -304,7 +304,7 @@
       "change_percent_from_open": 0.0425,
       "source_url": "https://finance.sina.com.cn/futures/quotes/OIL.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.276708"
+      "updated_at": "2026-12-29T23:21:02.914968"
     }
   },
   "iron_ore": {
@@ -319,7 +319,7 @@
     },
     "change_percent": 0.77,
     "source_url": "https://index.mysteel.com/xpic/detail.html?tabName=kuangsi",
-    "updated_at": "2026-12-29T23:10:58.592557"
+    "updated_at": "2026-12-29T23:21:02.051278"
   },
   "boc_usd": {
     "currency": "美元",
@@ -331,20 +331,20 @@
     "published_at": "2026/12/30 06:41:06",
     "published_time": "06:41:06",
     "source_url": "https://www.boc.cn/sourcedb/whpj/",
-    "updated_at": "2026-12-29T23:11:01.592880"
+    "updated_at": "2026-12-29T23:21:02.927176"
   },
   "forex": {
     "DINIW": {
       "code": "DINIW",
       "title": "US Dollar Index",
-      "latest": 106.7841,
+      "latest": 106.794,
       "open": 106.7997,
       "previous_close": 106.8024,
-      "change_from_open": -0.0156,
-      "change_percent_from_open": -0.0146,
+      "change_from_open": -0.0057,
+      "change_percent_from_open": -0.0053,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/DINIW.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.276314"
+      "updated_at": "2026-12-29T23:21:02.914774"
     },
     "EURUSD": {
       "code": "EURUSD",
@@ -356,7 +356,7 @@
       "change_percent_from_open": 0.0094,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/EURUSD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.275322"
+      "updated_at": "2026-12-29T23:21:02.913981"
     },
     "GBPUSD": {
       "code": "GBPUSD",
@@ -368,7 +368,7 @@
       "change_percent_from_open": 0.0157,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/GBPUSD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.276573"
+      "updated_at": "2026-12-29T23:21:02.925376"
     },
     "USDCNY": {
       "code": "USDCNY",
@@ -380,35 +380,46 @@
       "change_percent_from_open": -0.1153,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDCNY.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.275956"
+      "updated_at": "2026-12-29T23:21:02.915107"
     },
     "USDHKD": {
       "code": "USDHKD",
       "title": "USD/HKD",
-      "latest": 7.8383,
+      "latest": 7.8386,
       "open": 7.8372,
       "previous_close": 7.8372,
-      "change_from_open": 0.0011,
-      "change_percent_from_open": 0.014,
+      "change_from_open": 0.0014,
+      "change_percent_from_open": 0.0179,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDHKD.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.474344"
+      "updated_at": "2026-12-29T23:21:03.056060"
     },
     "USDJPY": {
       "code": "USDJPY",
       "title": "USD/JPY",
-      "latest": 162.7,
+      "latest": 162.73,
       "open": 162.77,
       "previous_close": 162.76,
-      "change_from_open": -0.07,
-      "change_percent_from_open": -0.043,
+      "change_from_open": -0.04,
+      "change_percent_from_open": -0.0246,
       "source_url": "https://finance.sina.com.cn/money/forex/hq/USDJPY.shtml",
       "quote_source": "Sina HQ",
-      "updated_at": "2026-12-29T23:10:59.475021"
+      "updated_at": "2026-12-29T23:21:03.092905"
     }
   },
   "bunker_index": {
     "ports": [
+      {
+        "port": "Rotterdam",
+        "country": "NL",
+        "ifo380": "552.00",
+        "ifo380_change": "8.00",
+        "vlsfo": "637.00",
+        "vlsfo_change": "-5.50",
+        "mgo": "980.00",
+        "mgo_change": "5.00",
+        "date": "29 Dec"
+      },
       {
         "port": "Kaohsiung",
         "country": "TW",
@@ -463,21 +474,10 @@
         "mgo": "1302.00",
         "mgo_change": "26.50",
         "date": "29 Dec"
-      },
-      {
-        "port": "Rotterdam",
-        "country": "NL",
-        "ifo380": "552.00",
-        "ifo380_change": "8.00",
-        "vlsfo": "637.00",
-        "vlsfo_change": "-5.50",
-        "mgo": "980.00",
-        "mgo_change": "5.00",
-        "date": "29 Dec"
       }
     ],
     "source_url": "https://www.bunkerindex.com/",
-    "updated_at": "2026-12-29T23:11:11.194476",
+    "updated_at": "2026-12-29T23:21:23.921465",
     "fallback_used": false,
     "fallback_source": null,
     "error": null
